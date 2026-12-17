@@ -498,6 +498,8 @@ function vload(k){
 setTimeout(()=>{VIDS.forEach((_,k)=>vload(k).catch(()=>{}))},900);
 let curGo=null;
 function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+try{navigator.mediaDevices.addEventListener('devicechange',()=>{try{if(ac){ac.close();ac=null}}catch(e){}})}catch(e){}
+function toast(t){let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.style.cssText='position:fixed;left:50%;top:24px;transform:translateX(-50%);background:#141813;color:#f4f6f1;font:500 15px Inter,system-ui,sans-serif;padding:10px 18px;border-radius:999px;z-index:99;transition:opacity .4s';document.body.appendChild(d)}d.textContent=t;d.style.opacity=1;clearTimeout(d._t);d._t=setTimeout(()=>d.style.opacity=0,1400)}
 function boom(){
  if(muted||!ac)return;
  try{
@@ -681,7 +683,7 @@ document.addEventListener('keydown',e=>{
  else if(k==='End')jump(CLOSE);
  else if(k==='a'||k==='A')jump(APPX);
  else if(k==='n'||k==='N')document.body.classList.toggle('shownotes');
- else if(k==='m'||k==='M')muted=!muted;
+ else if(k==='m'||k==='M'){muted=!muted;toast(muted?'Sound effects off (press M to turn on)':'Sound effects on')}
  else if(k==='f'||k==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(err){}}
 });
 render(0);
